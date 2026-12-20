@@ -113,11 +113,39 @@ dialog .df{padding:12px 18px;border-top:1px solid var(--line);display:flex;justi
 .tblock h2{margin:0 0 8px;font-size:21px;font-weight:600}.tblock p{margin:0 0 14px}
 .tblock .bt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.tblock .bt a{padding:10px 16px;font-weight:500;text-decoration:none;border:1px solid #33403a;border-radius:6px}.tblock .bt a.pri{background:var(--acc);border-color:var(--acc);color:#04140a}
 .tblock form{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+/* menú agrupado y buscador */
+.nav .lbl{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6f7b75;padding:12px 22px 4px}
+.nav .more{display:none}
+.gs{position:relative;padding:0 12px 10px}
+.gs input{padding:9px 12px;font-size:14.5px}
+.gres{position:absolute;left:12px;right:12px;top:100%;margin-top:-6px;background:var(--card);border:1px solid #33403a;border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.5);z-index:40;overflow:hidden;display:none}
+.gres.on{display:block}
+.side-gs .gres{right:auto;width:380px}.side{z-index:30}
+.gres button{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:0;background:none;text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);font-weight:400}
+.gres button:hover,.gres button.sel{background:var(--hov)}
+.gres button b{display:block;font-weight:600;font-size:14px}.gres small{color:var(--mut)}
+.gres .av{width:30px;height:30px;font-size:12px}
+.gres .empty{padding:12px;font-size:14px}
+.msh{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:flex-end}
+.msh[hidden]{display:none}
+.mshb{background:var(--card);width:100%;border-radius:14px 14px 0 0;padding:16px 14px 90px;border-top:1px solid var(--line)}
+.mshb>b{display:block;padding:0 6px 10px;font-weight:600}
+.mshb a{display:grid;grid-template-columns:28px 1fr;align-items:center;column-gap:10px;padding:12px 8px;border-radius:8px;text-decoration:none;font-weight:600}
+.mshb a:hover{background:var(--hov)}.mshb a small{grid-column:2;color:var(--mut);font-weight:400;font-size:13px}
+.mshb svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:2;grid-row:span 2}
+.cartbar{display:none}
+button.dz{background:transparent;border-color:transparent;color:var(--bad)}button.dz:hover{background:var(--badb)}
+.kpi.neg{background:var(--badb);border-color:var(--bad)}.kpi.neg b{color:var(--bad)}
+.hint{font-size:13px;color:var(--mut);margin:6px 2px 0}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:900px){
   .app{grid-template-columns:1fr}
   .side{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;padding:0;flex-direction:row;z-index:20}
-  .brand,.side .foot,.nav .sep,.nav .dk{display:none}
+  .brand,.side .foot,.nav .sep,.nav .dk,.nav .lbl,.side-gs,.nav a:not(.mm):not(.more){display:none}
+  .nav .more{display:flex}
+  .mtop{gap:12px}.mtop>span{flex:none}.mtop .gs{flex:1;padding:0}.mtop .gs input{padding:7px 10px}.mtop .gres{left:0;right:0;margin-top:4px;color:var(--ink)}
+  .cartbar:not([hidden]){display:flex;position:fixed;left:10px;right:10px;bottom:72px;z-index:25;align-items:center;gap:10px;background:var(--acc);color:#04140a;border-radius:10px;padding:10px 12px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+  .cartbar span{flex:1}.cartbar button{background:#04140a;color:var(--acc);border-color:#04140a}
   .nav{display:flex;width:100%;overflow-x:auto}
   .side{border-right:0;border-top:1px solid var(--line)}
   .nav a{flex-direction:column;gap:2px;font-size:11px;margin:0;padding:8px 10px;border-radius:0;flex:1;min-width:64px;text-align:center}
@@ -149,26 +177,38 @@ dialog .df{padding:12px 18px;border-top:1px solid var(--line);display:flex;justi
 <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
 <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4L13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
 </svg>
-<div class="mtop"><span>Gym<span id="mname"></span></span></div>
+<div class="mtop"><span>Gym<span id="mname"></span></span><div class="gs"><input class="gq" placeholder="Buscar socio…" autocomplete="off" aria-label="Buscar socio"><div class="gres"></div></div></div>
 <div class="app">
 <aside class="side">
   <div class="brand"><b>Gym</b><small id="gname">Gestión de gimnasio</small></div>
+  <div class="gs side-gs"><input class="gq" placeholder="Buscar socio…   ( / )" autocomplete="off" aria-label="Buscar socio"><div class="gres"></div></div>
   <nav class="nav" id="nav">
-    <a href="#inicio" data-r="inicio"><svg><use href="#i-home"/></svg>Inicio</a>
-    <a href="#recepcion" data-r="recepcion"><svg><use href="#i-door"/></svg>Recepción</a>
-    <a href="#socios" data-r="socios"><svg><use href="#i-users"/></svg>Socios</a>
+    <div class="lbl">Día a día</div>
+    <a href="#inicio" data-r="inicio" class="mm"><svg><use href="#i-home"/></svg>Inicio</a>
+    <a href="#recepcion" data-r="recepcion" class="mm"><svg><use href="#i-door"/></svg>Recepción</a>
+    <a href="#tienda" data-r="tienda" class="mm"><svg><use href="#i-cart"/></svg>Tienda</a>
+    <div class="lbl">Socios y cobros</div>
+    <a href="#socios" data-r="socios" class="mm"><svg><use href="#i-users"/></svg>Socios</a>
     <a href="#cobros" data-r="cobros"><svg><use href="#i-cash"/></svg>Mensualidades</a>
-    <a href="#tienda" data-r="tienda"><svg><use href="#i-cart"/></svg>Tienda</a>
+    <div class="lbl">Administración</div>
     <a href="#inventario" data-r="inventario"><svg><use href="#i-box"/></svg>Inventario</a>
     <a href="#caja" data-r="caja"><svg><use href="#i-tag"/></svg>Caja</a>
     <a href="#reportes" data-r="reportes"><svg><use href="#i-chart"/></svg>Reportes</a>
     <div class="sep"></div>
     <a href="#ajustes" data-r="ajustes"><svg><use href="#i-gear"/></svg>Ajustes</a>
+    <a href="#" class="more" id="more" aria-haspopup="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Más</a>
   </nav>
   <div class="foot">Power Logic Solutions</div>
 </aside>
 <main id="view"></main>
 </div>
+<div class="msh" id="msh" hidden><div class="mshb"><b>Más opciones</b>
+  <a href="#cobros"><svg><use href="#i-cash"/></svg>Mensualidades<small>Cobros del mes y planes</small></a>
+  <a href="#inventario"><svg><use href="#i-box"/></svg>Inventario<small>Productos y stock</small></a>
+  <a href="#caja"><svg><use href="#i-tag"/></svg>Caja<small>Ingresos, gastos y cierre del día</small></a>
+  <a href="#reportes"><svg><use href="#i-chart"/></svg>Reportes<small>Resumen del mes</small></a>
+  <a href="#ajustes"><svg><use href="#i-gear"/></svg>Ajustes<small>Datos del gimnasio y respaldo</small></a></div></div>
+<div class="cartbar" id="cartbar" hidden></div>
 <div id="recibo"></div>
 <script>
 'use strict';
@@ -228,8 +268,28 @@ function render(){const h=location.hash.slice(1)||'inicio';[route,rparam]=h.spli
   const NAVP={socio:'socios'};$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===(NAVP[route]||route)));
   const a=A();$('#gname').textContent=a.nombre||'Gestión de gimnasio';$('#mname').textContent=a.nombre?' · '+a.nombre:'';document.title=a.nombre?'Gym · '+a.nombre:'Gym';
   $('#view').innerHTML=(DEMO||trialTxt?`<div class="demo" id="demob">${DEMO?'<b>Demostración:</b> socios, pagos y ventas de ejemplo. Lo que registres queda guardado solo en este navegador.':'<b>Versión de prueba.</b>'}${trialTxt}</div>`:'')+V[route](rparam);
-  V[route].after&&V[route].after(rparam)}
+  V[route].after&&V[route].after(rparam);
+  const mo=['cobros','inventario','caja','reportes','ajustes'].includes(route);$('#more').classList.toggle('on',mo);$('#msh').hidden=true;
+  const cb=$('#cartbar'),n=UI.cart.reduce((x,i)=>x+i.n,0);cb.hidden=!(route==='tienda'&&n);
+  if(n)cb.innerHTML=`<span>${n} producto${n>1?'s':''} · ${bs(UI.cart.reduce((x,i)=>x+i.n*(prod(i.pid)?.precio||0),0))}</span><button type="button" data-a="vercart">Ver y cobrar</button>`}
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+$('#more').addEventListener('click',e=>{e.preventDefault();$('#msh').hidden=false});
+$('#msh').addEventListener('click',e=>{if(e.target.id==='msh'||e.target.closest('a'))$('#msh').hidden=true});
+document.addEventListener('click',e=>{if(e.target.closest('[data-a=vercart]'))$('#cart')?.scrollIntoView({behavior:'smooth',block:'start'});
+  if(!e.target.closest('.gs'))$$('.gres').forEach(r=>r.classList.remove('on'))});
+// Buscador de socios disponible en todas las pantallas
+const gFind=t=>{t=t.trim().toLowerCase();const d=t.replace(/\D/g,'');return t.length<2?[]:DB.socios.filter(s=>s.nombre.toLowerCase().includes(t)||(d.length>=3&&((s.ci||'').replace(/\D/g,'').includes(d)||(s.tel||'').includes(d)))).sort((a,b)=>(a.baja?1:0)-(b.baja?1:0)||a.nombre.localeCompare(b.nombre)).slice(0,7)};
+$$('.gq').forEach(q=>{const box=q.nextElementSibling;
+  const show=()=>{const L=gFind(q.value);if(q.value.trim().length<2){box.classList.remove('on');return}
+    box.innerHTML=L.length?L.map((s,i)=>`<button type="button" data-gid="${s.id}"${i?'':' class="sel"'}><span class="av">${esc(ini(s.nombre))}</span><span style="flex:1;min-width:0"><b>${esc(s.nombre)}</b><small>CI ${esc(s.ci||'—')}${s.baja?' · de baja':''}</small></span>${pill(s)}</button>`).join(''):`<div class="empty">No hay socios con «${esc(q.value.trim())}».<br><button type="button" class="lnk" data-gnew="1">Registrar socio nuevo</button></div>`;box.classList.add('on')};
+  const open=id=>{q.value='';box.classList.remove('on');q.blur();location.hash='#socio/'+id};
+  q.addEventListener('input',show);q.addEventListener('focus',show);
+  q.addEventListener('keydown',e=>{const B=[...box.querySelectorAll('[data-gid]')],i=B.findIndex(b=>b.classList.contains('sel'));
+    if(e.key==='Enter'&&B.length){e.preventDefault();open(B[Math.max(0,i)].dataset.gid)}
+    else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&B.length){e.preventDefault();B.forEach(b=>b.classList.remove('sel'));B[(i+(e.key==='ArrowDown'?1:B.length-1))%B.length].classList.add('sel')}
+    else if(e.key==='Escape'){q.value='';box.classList.remove('on');q.blur()}});
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-gid]');if(b)open(b.dataset.gid);else if(e.target.closest('[data-gnew]')){box.classList.remove('on');q.value='';socioDialog()}})});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.closest('input,textarea,select,dialog')){const q=[...$$('.gq')].find(x=>x.offsetParent);if(q){e.preventDefault();q.focus()}}});
 
 // ================= Inicio =================
 V.inicio=()=>{const t=today(),ym=t.slice(0,7),S=DB.socios.filter(s=>!s.baja),E=S.map(s=>[s,estado(s)]);
@@ -256,7 +316,7 @@ V.inicio.after=()=>{$$('[data-f]').forEach(a=>a.addEventListener('click',()=>{UI
 // ================= Recepción (entradas) =================
 V.recepcion=()=>{const t=today(),H=DB.asistencias.filter(x=>x.fecha===t).sort((a,b)=>b.hora.localeCompare(a.hora));
   return `<div class="head"><div><h1>Recepción</h1><p>Busca al socio por nombre, CI o teléfono y registra su entrada</p></div></div>
-  <div class="chk"><div><input class="big" id="rq" placeholder="Nombre, CI o teléfono" autocomplete="off" value="${esc(UI.rq||'')}" aria-label="Buscar socio"><div class="res" id="rres"></div><div id="rsel" style="margin-top:14px"></div></div>
+  <div class="chk"><div><input class="big" id="rq" placeholder="Nombre, CI o teléfono" autocomplete="off" value="${esc(UI.rq||'')}" aria-label="Buscar socio"><p class="hint">Escribe al menos 2 letras o números y presiona <b>Enter</b> para elegir al primero.</p><div class="res" id="rres"></div><div id="rsel" style="margin-top:14px"></div></div>
   <div class="card"><div class="secth"><h2>Entradas de hoy</h2><span class="sp"></span><b>${H.length}</b></div>${H.length?H.map(x=>{const s=socio(x.socioId);return s?`<div class="li"><div class="av">${esc(ini(s.nombre))}</div><div class="who"><a href="#socio/${s.id}"><b>${esc(s.nombre)}</b></a><small>${esc(x.hora)}</small></div>${pill(s)}</div>`:''}).join(''):'<div class="empty">Todavía no entró nadie hoy.</div>'}</div></div>`};
 V.recepcion.after=()=>{const q=$('#rq');q.focus();const run=()=>{UI.rq=q.value;const t=q.value.trim().toLowerCase(),d=t.replace(/\D/g,'');
     const L=t.length<2?[]:DB.socios.filter(s=>!s.baja&&(s.nombre.toLowerCase().includes(t)||(d&&((s.ci||'').replace(/\D/g,'').includes(d)||(s.tel||'').includes(d))))).slice(0,6);
@@ -278,7 +338,7 @@ V.socios=()=>{const t=UI.sq.trim().toLowerCase(),f=UI.sf;let L=DB.socios.filter(
   const ch=(k,txt)=>`<button data-a="sf" data-v="${k}" aria-pressed="${UI.sf===k}">${txt}</button>`;
   return `<div class="head"><div><h1>Socios</h1><p>${tot} ${f==='baja'?'dados de baja':'registrados'}</p></div><span class="sp"></span><button class="pri" data-a="socio-new">Nuevo socio</button></div>
   <div class="card"><div class="filters"><input id="sq" placeholder="Buscar por nombre, CI o teléfono" value="${esc(UI.sq)}" aria-label="Buscar"><div class="chips">${ch('','Todos')}${ch('activo','Activos')}${ch('pronto','Por vencer ('+cnt('pronto')+')')}${ch('venc','Vencidos ('+cnt('venc')+')')}${ch('sin','Sin membresía')}${ch('baja','De baja')}</div></div>
-  ${L.length?`<div class="tw"><table><thead><tr><th>Socio</th><th class="hm">CI</th><th class="hm">Teléfono</th><th>Plan</th><th>Vence</th><th>Estado</th><th></th></tr></thead><tbody>${L.map(([s,e])=>`<tr class="click" data-go="#socio/${s.id}"><td><b>${esc(s.nombre)}</b></td><td class="hm">${esc(s.ci||'')}</td><td class="hm">${esc(s.tel||'')}</td><td>${esc(plan(pagosDe(s.id)[0]?.planId)?.nombre||'—')}</td><td>${fD(vence(s.id))}</td><td><span class="pill ${e.c}">${esc(e.t)}</span></td><td class="n"><button class="sm acc" data-a="cobrar" data-id="${s.id}">Cobrar</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No hay socios con ese filtro.</div>'}</div>`};
+  ${L.length?`<div class="tw"><table><thead><tr><th>Socio</th><th class="hm">CI</th><th class="hm">Teléfono</th><th>Plan</th><th>Vence</th><th>Estado</th><th></th></tr></thead><tbody>${L.map(([s,e])=>`<tr class="click" data-go="#socio/${s.id}"><td><b>${esc(s.nombre)}</b></td><td class="hm">${esc(s.ci||'')}</td><td class="hm">${esc(s.tel||'')}</td><td>${esc(plan(pagosDe(s.id)[0]?.planId)?.nombre||'—')}</td><td>${fD(vence(s.id))}</td><td><span class="pill ${e.c}">${esc(e.t)}</span></td><td class="n"><button class="sm${e.k==='ok'?'':' acc'}" data-a="cobrar" data-id="${s.id}">Cobrar</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No hay socios con ese filtro.</div>'}</div>`};
 V.socios.after=()=>{const q=$('#sq');q.oninput=()=>{UI.sq=q.value;const p=q.selectionStart;render();const n=$('#sq');n.focus();n.setSelectionRange(p,p)}};
 
 V.socio=id=>{const s=socio(id);if(!s)return '<div class="card empty">Socio no encontrado. <a href="#socios">Volver</a></div>';
@@ -313,7 +373,7 @@ V.cobros=()=>{const ym=UI.cm,P=DB.pagos.filter(p=>enMes(p.fecha,ym)).sort((a,b)=
   const ms=[...new Set([today().slice(0,7),...DB.pagos.map(p=>p.fecha.slice(0,7))])].sort().reverse();
   return `<div class="head"><div><h1>Mensualidades</h1><p>Cobros de membresías y planes</p></div><span class="sp"></span><button class="acc" data-a="cobrar">Cobrar mensualidad</button></div>
   <div class="card"><div class="filters"><label style="display:flex;gap:8px;align-items:center">Mes <select id="cm" style="width:auto">${opts(ms.map(m=>[m,MESL[+m.slice(5)-1]+' '+m.slice(0,4)]),ym)}</select></label><span class="sp" style="flex:1"></span><b>${P.length} cobros · ${bs(tot)}</b></div>
-  ${P.length?`<div class="tw"><table><thead><tr><th>Fecha</th><th>Socio</th><th>Plan</th><th class="hm">Periodo</th><th class="hm">Método</th><th class="n">Monto</th><th></th></tr></thead><tbody>${P.map(p=>`<tr><td>${fDs(p.fecha)} <span class="mut small">${esc(p.hora||'')}</span></td><td><a href="#socio/${p.socioId}">${esc(socio(p.socioId)?.nombre||'—')}</a></td><td>${esc(plan(p.planId)?.nombre||'—')}</td><td class="hm">${fDs(p.desde)} – ${fDs(p.hasta)}</td><td class="hm">${esc(p.metodo)}</td><td class="n"><b>${bs(p.monto)}</b></td><td class="n"><button class="sm" data-a="recibo" data-id="${p.id}">Recibo</button> <button class="sm" data-a="pago-del" data-id="${p.id}" title="Anular">Anular</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No hay cobros en este mes.</div>'}</div>
+  ${P.length?`<div class="tw"><table><thead><tr><th>Fecha</th><th>Socio</th><th>Plan</th><th class="hm">Periodo</th><th class="hm">Método</th><th class="n">Monto</th><th></th></tr></thead><tbody>${P.map(p=>`<tr><td>${fDs(p.fecha)} <span class="mut small">${esc(p.hora||'')}</span></td><td><a href="#socio/${p.socioId}">${esc(socio(p.socioId)?.nombre||'—')}</a></td><td>${esc(plan(p.planId)?.nombre||'—')}</td><td class="hm">${fDs(p.desde)} – ${fDs(p.hasta)}</td><td class="hm">${esc(p.metodo)}</td><td class="n"><b>${bs(p.monto)}</b></td><td class="n"><button class="sm" data-a="recibo" data-id="${p.id}">Recibo</button> <button class="sm dz" data-a="pago-del" data-id="${p.id}" title="Anular">Anular</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No hay cobros en este mes.</div>'}</div>
   <div class="card"><div class="secth"><h2>Planes</h2><span class="sp"></span><button class="sm" data-a="plan-new">Nuevo plan</button></div><div class="tw"><table><thead><tr><th>Plan</th><th>Duración</th><th class="n">Precio</th><th class="n hm">Socios activos</th><th></th></tr></thead><tbody>${DB.planes.map(pl=>{const n=DB.socios.filter(s=>!s.baja&&pagosDe(s.id)[0]?.planId===pl.id&&['ok','pronto'].includes(estado(s).k)).length;return `<tr${pl.activo===false?' style="opacity:.5"':''}><td><b>${esc(pl.nombre)}</b>${pl.activo===false?' <span class="pill mute">Inactivo</span>':''}</td><td>${durTxt(pl)}</td><td class="n">${bs(pl.precio)}</td><td class="n hm">${n}</td><td class="n"><button class="sm" data-a="plan-edit" data-id="${pl.id}">Editar</button></td></tr>`}).join('')}</tbody></table></div></div>`};
 V.cobros.after=()=>{$('#cm').onchange=e=>{UI.cm=e.target.value;render()}};
 
@@ -355,11 +415,11 @@ V.tienda=()=>{const t=UI.tq.toLowerCase(),P=DB.productos.filter(p=>p.activo!==fa
   return `<div class="head"><div><h1>Tienda</h1><p>Venta de suplementos, bebidas y accesorios</p></div></div>
   <div class="pos"><div class="card"><div class="filters"><input id="tq" placeholder="Buscar producto" value="${esc(UI.tq)}" aria-label="Buscar producto"></div>
   <div class="prods">${P.map(p=>`<button class="prod${p.stock<=(p.min||0)?' low':''}" data-a="add" data-id="${p.id}"${p.stock<=0?' disabled':''}><b>${esc(p.nombre)}</b><small>${esc(p.cat||'')} · ${p.stock<=0?'Sin stock':p.stock+' en stock'}</small><span class="pr">${bs(p.precio)}</span></button>`).join('')||'<div class="empty">No hay productos. Agrégalos en Inventario.</div>'}</div></div>
-  <div><div class="card cart"><h2>Venta actual</h2>${UI.cart.length?UI.cart.map((i,k)=>{const p=prod(i.pid);return `<div class="ci"><span><b>${esc(p.nombre)}</b><br><small class="mut">${bs(p.precio)} c/u</small></span><button data-a="qty" data-k="${k}" data-d="-1" aria-label="Uno menos">−</button><b>${i.n}</b><button data-a="qty" data-k="${k}" data-d="1" aria-label="Uno más">+</button></div>`}).join(''):'<div class="empty">Toca un producto para agregarlo.</div>'}
+  <div><div class="card cart" id="cart"><h2>Venta actual</h2>${UI.cart.length?UI.cart.map((i,k)=>{const p=prod(i.pid);return `<div class="ci"><span><b>${esc(p.nombre)}</b><br><small class="mut">${bs(p.precio)} c/u</small></span><button data-a="qty" data-k="${k}" data-d="-1" aria-label="Uno menos">−</button><b>${i.n}</b><button data-a="qty" data-k="${k}" data-d="1" aria-label="Uno más">+</button></div>`}).join(''):'<div class="empty">Toca un producto para agregarlo.</div>'}
    <div class="tot"><span>Total</span><span>${bs(tot)}</span></div>
    <div class="g g2"><label>Método de pago<select id="vmet">${opts(a.metodos.map(m=>[m,m]),UI.vmet||a.metodos[0])}</select></label><label>Socio (opcional)<select id="vsoc">${opts([['','Cliente sin registrar'],...DB.socios.filter(s=>!s.baja).sort((x,y)=>x.nombre.localeCompare(y.nombre)).map(s=>[s.id,s.nombre])],UI.vsoc||'')}</select></label></div>
    <div class="row" style="margin-top:12px"><button class="pri" data-a="vender" style="flex:1;padding:13px"${UI.cart.length?'':' disabled'}>Cobrar ${bs(tot)}</button><button data-a="vaciar"${UI.cart.length?'':' disabled'}>Vaciar</button></div></div>
-   <div class="card"><div class="secth"><h2>Ventas de hoy</h2><span class="sp"></span><b>${bs(H.reduce((s,v)=>s+v.total,0))}</b></div>${H.length?H.map(v=>`<div class="li"><div class="who"><b>${esc(v.items.map(i=>i.n+'× '+(prod(i.pid)?.nombre||'')).join(', '))}</b><small>${esc(v.hora)} · ${esc(v.metodo)}${v.socioId?' · '+esc(socio(v.socioId)?.nombre||''):''}</small></div><b>${bs(v.total)}</b><button class="sm" data-a="venta-del" data-id="${v.id}">Anular</button></div>`).join(''):'<div class="empty">Sin ventas hoy.</div>'}</div></div></div>`};
+   <div class="card"><div class="secth"><h2>Ventas de hoy</h2><span class="sp"></span><b>${bs(H.reduce((s,v)=>s+v.total,0))}</b></div>${H.length?H.map(v=>`<div class="li"><div class="who"><b>${esc(v.items.map(i=>i.n+'× '+(prod(i.pid)?.nombre||'')).join(', '))}</b><small>${esc(v.hora)} · ${esc(v.metodo)}${v.socioId?' · '+esc(socio(v.socioId)?.nombre||''):''}</small></div><b>${bs(v.total)}</b><button class="sm dz" data-a="venta-del" data-id="${v.id}">Anular</button></div>`).join(''):'<div class="empty">Sin ventas hoy.</div>'}</div></div></div>`};
 V.tienda.after=()=>{const q=$('#tq');q.oninput=()=>{UI.tq=q.value;const p=q.selectionStart;render();const n=$('#tq');n.focus();n.setSelectionRange(p,p)};$('#vmet').onchange=e=>UI.vmet=e.target.value;$('#vsoc').onchange=e=>UI.vsoc=e.target.value};
 function vender(){if(!UI.cart.length)return;for(const i of UI.cart){const p=prod(i.pid);if(i.n>p.stock){toast('No hay stock suficiente de '+p.nombre);return}}
   const items=UI.cart.map(i=>{const p=prod(i.pid);return{pid:p.id,n:i.n,precio:p.precio,costo:p.costo||0}}),total=items.reduce((s,i)=>s+i.n*i.precio,0),f=today(),h=nowT();
@@ -401,8 +461,8 @@ V.caja=()=>{const f=UI.caja,a=A(),P=DB.pagos.filter(p=>p.fecha===f),Vt=DB.ventas
   const met=[...new Set([...a.metodos,...P.map(p=>p.metodo),...Vt.map(v=>v.metodo),...G.map(g=>g.metodo)])];
   const tm=P.reduce((s,p)=>s+p.monto,0),tv=Vt.reduce((s,v)=>s+v.total,0),tg=G.reduce((s,g)=>s+g.monto,0);
   return `<div class="head"><div><h1>Caja</h1><p>Ingresos y gastos del día</p></div><span class="sp"></span><div class="row"><input type="date" id="cf" value="${f}" style="width:auto" aria-label="Fecha"><button data-a="gasto-new">Registrar gasto</button><button class="pri" data-a="cierre">Imprimir cierre</button></div></div>
-  <div class="kpis" style="grid-template-columns:repeat(4,1fr)"><div class="kpi"><span>Mensualidades</span><b>${bs(tm)}</b></div><div class="kpi"><span>Tienda</span><b>${bs(tv)}</b></div><div class="kpi r"><span>Gastos</span><b>${bs(tg)}</b></div><div class="kpi dark"><span>Saldo del día</span><b>${bs(tm+tv-tg)}</b></div></div>
-  <div class="two"><div class="card"><h2>Movimientos del ${fD(f)}</h2>${P.length+Vt.length+G.length?`<div class="tw"><table><thead><tr><th>Hora</th><th>Concepto</th><th class="hm">Método</th><th class="n">Monto</th></tr></thead><tbody>${[...P.map(p=>({h:p.hora||'',t:'Mensualidad · '+(socio(p.socioId)?.nombre||''),m:p.metodo,v:p.monto})),...Vt.map(v=>({h:v.hora,t:'Venta · '+v.items.map(i=>i.n+'× '+(prod(i.pid)?.nombre||'')).join(', '),m:v.metodo,v:v.total})),...G.map(g=>({h:'',t:'Gasto · '+g.concepto,m:g.metodo,v:-g.monto,id:g.id}))].sort((x,y)=>(y.h||'').localeCompare(x.h||'')).map(r=>`<tr><td>${esc(r.h)}</td><td>${esc(r.t)}${r.id?` <button class="sm lnk" data-a="gasto-del" data-id="${r.id}">quitar</button>`:''}</td><td class="hm">${esc(r.m)}</td><td class="n" style="font-weight:700;color:${r.v<0?'var(--bad)':'inherit'}">${bs(r.v)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Sin movimientos este día.</div>'}</div>
+  <div class="kpis" style="grid-template-columns:repeat(4,1fr)"><div class="kpi"><span>Mensualidades</span><b>${bs(tm)}</b></div><div class="kpi"><span>Tienda</span><b>${bs(tv)}</b></div><div class="kpi r"><span>Gastos</span><b>${bs(tg)}</b></div><div class="kpi ${tm+tv-tg<0?'neg':'dark'}"><span>Saldo del día</span><b>${bs(tm+tv-tg)}</b></div></div>
+  <div class="two"><div class="card"><h2>Movimientos del ${fD(f)}</h2>${P.length+Vt.length+G.length?`<div class="tw"><table><thead><tr><th>Hora</th><th>Concepto</th><th class="hm">Método</th><th class="n">Monto</th></tr></thead><tbody>${[...P.map(p=>({h:p.hora||'',t:'Mensualidad · '+(socio(p.socioId)?.nombre||''),m:p.metodo,v:p.monto})),...Vt.map(v=>({h:v.hora,t:'Venta · '+v.items.map(i=>i.n+'× '+(prod(i.pid)?.nombre||'')).join(', '),m:v.metodo,v:v.total})),...G.map(g=>({h:'',t:'Gasto · '+g.concepto,m:g.metodo,v:-g.monto,id:g.id}))].sort((x,y)=>(y.h||'').localeCompare(x.h||'')).map(r=>`<tr><td>${esc(r.h)}</td><td>${esc(r.t)}${r.id?` <button class="sm dz" data-a="gasto-del" data-id="${r.id}">Quitar</button>`:''}</td><td class="hm">${esc(r.m)}</td><td class="n" style="font-weight:700;color:${r.v<0?'var(--bad)':'inherit'}">${bs(r.v)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Sin movimientos este día.</div>'}</div>
   <div class="card"><h2>Por método de pago</h2><table><thead><tr><th>Método</th><th class="n">Ingresos</th><th class="n">Gastos</th><th class="n">Saldo</th></tr></thead><tbody>${met.map(m=>{const x=by(m);return `<tr><td>${esc(m)}</td><td class="n">${bs(x.ing)}</td><td class="n">${bs(x.eg)}</td><td class="n"><b>${bs(x.ing-x.eg)}</b></td></tr>`}).join('')}</tbody></table><p class="small mut">El saldo en efectivo es lo que debería haber en la caja física al cerrar.</p></div></div>`};
 V.caja.after=()=>{$('#cf').onchange=e=>{UI.caja=e.target.value||today();render()}};
 function gastoDialog(){const a=A();modal({title:'Registrar gasto',body:`<div class="g g2"><label class="span2">Concepto *<input name="concepto" placeholder="Ej.: pago de luz, limpieza, sueldo"></label>
