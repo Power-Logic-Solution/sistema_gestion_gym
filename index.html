@@ -103,6 +103,8 @@ dialog .dh button{background:none;border:0;color:var(--mut);font-size:20px;paddi
 dialog .db{padding:18px;overflow:auto;max-height:calc(92vh - 120px)}
 dialog .df{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#e7ece9;color:#0e1311;padding:11px 18px;border-radius:6px;z-index:60;max-width:90vw;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.meter{height:10px;background:var(--hov);border-radius:6px;overflow:hidden;margin:8px 0 6px}.meter i{display:block;height:100%;background:var(--acc)}.meter.w i{background:var(--warn)}.meter.r i{background:var(--bad)}
+.note.w{background:var(--warnb);border-left-color:var(--warn)}.note.r{background:var(--badb);border-left-color:var(--bad)}
 .note{background:var(--accl);border-left:4px solid var(--acc);border-radius:4px;padding:9px 12px;font-size:14px;margin:8px 0}
 .warnbox{background:var(--warnb);border-left:4px solid var(--warn);border-radius:4px;padding:9px 12px;font-size:14px;margin:8px 0}
 .kv{display:grid;grid-template-columns:140px 1fr;gap:4px 12px;font-size:14.5px}.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:500}
@@ -220,7 +222,10 @@ const LSK='gym-v1-';
 const COLS=['socios','planes','pagos','productos','ventas','movs','asistencias','gastos','ajustes'];
 const DB=Object.fromEntries(COLS.map(c=>[c,[]]));
 function load(){for(const c of COLS){try{DB[c]=JSON.parse(localStorage.getItem(LSK+c)||'[]')}catch(e){DB[c]=[]}}}
-function persist(c){try{localStorage.setItem(LSK+c,JSON.stringify(DB[c]))}catch(e){toast('No se pudo guardar en este navegador')}}
+function persist(c){try{localStorage.setItem(LSK+c,JSON.stringify(DB[c]))}catch(e){toast('Espacio lleno: no se pudo guardar. Ve a Ajustes › Espacio de guardado y archiva entradas antiguas.')}}
+const CAP=5e6;function espacio(){let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);n+=k.length+(localStorage.getItem(k)||'').length}}catch(e){}return{n,p:Math.min(100,Math.round(n/CAP*100))}}
+function kb(n){return n<1e6?Math.max(1,Math.round(n/1e3))+' KB':(n/1e6).toFixed(1).replace('.',',')+' MB'}
+function avisoEsp(aqui){const e=espacio();if(e.p<80)return'';return `<div class="note ${e.p>=95?'r':'w'}"><b>El espacio de guardado está al ${e.p}%.</b> Descarga un respaldo y archiva las entradas antiguas para seguir registrando.${aqui?'':' <a href="#ajustes">Ir a Ajustes</a>'}</div>`}
 function save(c,o){o.upd=Date.now();const L=DB[c],i=L.findIndex(x=>x.id===o.id);if(i<0)L.push(o);else L[i]=o;persist(c);return o}
 function del(c,id){DB[c]=DB[c].filter(x=>x.id!==id);persist(c)}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -305,7 +310,7 @@ V.inicio=()=>{const t=today(),ym=t.slice(0,7),S=DB.socios.filter(s=>!s.baja),E=S
   const cob=s=>`<button class="sm acc" data-a="cobrar" data-id="${s.id}">Cobrar</button>`;
   const ult=[...DB.pagos.map(p=>({f:p.fecha,h:p.hora||'',t:'Mensualidad · '+(socio(p.socioId)?.nombre||'—'),m:p.monto})),...DB.ventas.map(v=>({f:v.fecha,h:v.hora||'',t:'Venta · '+v.items.map(i=>i.n+'× '+(prod(i.pid)?.nombre||'')).join(', '),m:v.total}))].sort((a,b)=>(b.f+b.h).localeCompare(a.f+a.h)).slice(0,8);
   return `<div class="head"><div><h1>${sal}</h1><p>${A().nombre?esc(A().nombre)+' · ':''}${new Date().toLocaleDateString('es-BO',{weekday:'long',day:'numeric',month:'long'})}</p></div><span class="sp"></span><div class="row"><a href="#recepcion"><button class="pri">Registrar entrada</button></a><button class="acc" data-a="cobrar">Cobrar mensualidad</button><a href="#tienda"><button>Vender producto</button></a></div></div>
-  <div class="kpis"><a class="kpi dark" href="#socios"><span>Socios activos</span><b>${act}</b></a><a class="kpi w" href="#socios" data-f="pronto"><span>Vencen en ${A().aviso} días</span><b>${pr.length}</b></a><a class="kpi r" href="#socios" data-f="venc"><span>Vencidos</span><b>${ve.length}</b></a>
+  ${avisoEsp()}<div class="kpis"><a class="kpi dark" href="#socios"><span>Socios activos</span><b>${act}</b></a><a class="kpi w" href="#socios" data-f="pronto"><span>Vencen en ${A().aviso} días</span><b>${pr.length}</b></a><a class="kpi r" href="#socios" data-f="venc"><span>Vencidos</span><b>${ve.length}</b></a>
   <a class="kpi" href="#recepcion"><span>Entradas hoy</span><b>${asis}</b></a><a class="kpi g" href="#caja"><span>Ingresos hoy</span><b>${bs(hoy)}</b></a><a class="kpi" href="#reportes"><span>Resultado del mes</span><b>${bs(mes)}</b></a></div>
   <div class="two"><div>
    <div class="card"><div class="secth"><h2>Por vencer</h2><span class="sp"></span><a href="#socios" data-f="pronto" class="small">Ver todos</a></div>${pr.length?pr.slice(0,8).map(x=>li(x,s=>wa(s)+cob(s))).join(''):'<div class="empty">Nadie vence en los próximos días.</div>'}</div>
@@ -523,11 +528,17 @@ V.ajustes=()=>{const a=A();return `<div class="head"><div><h1>Ajustes</h1><p>Dat
   <form id="aj" class="card"><h2>Datos del gimnasio (salen en los recibos)</h2><div class="g g2"><label>Nombre del gimnasio<input name="nombre" value="${esc(a.nombre)}"></label><label>Teléfono<input name="telefono" value="${esc(a.telefono)}"></label><label>Dirección<input name="direccion" value="${esc(a.direccion)}"></label><label>NIT<input name="nit" value="${esc(a.nit)}"></label>
   <label>Métodos de pago (separados por coma)<input name="metodos" value="${esc(a.metodos.join(', '))}"></label><label>Avisar vencimiento con (días de anticipación)<input name="aviso" inputmode="numeric" value="${esc(a.aviso)}"></label>
   <label class="span2">Mensaje de WhatsApp para recordar vencimiento<textarea name="msg" rows="3">${esc(a.msg)}</textarea><small class="mut" style="font-weight:400">Puedes usar {nombre}, {gym} y {vence}.</small></label></div><div class="row" style="margin-top:12px"><button class="pri" type="submit">Guardar ajustes</button></div></form>
-  <div class="card"><h2>Respaldo</h2><p class="mut" style="margin-top:0">Los datos se guardan en este navegador. Descarga un respaldo cada semana y guárdalo en tu correo o Drive.</p><div class="row"><button data-a="backup">Descargar respaldo</button><label class="btn" style="display:inline-block;border:1px solid #33403a;border-radius:6px;padding:8px 14px;font-weight:500;cursor:pointer;background:var(--hov)">Restaurar respaldo<input type="file" id="rest" accept=".json" hidden></label>${DEMO?'<button data-a="limpiar">Empezar sin datos de ejemplo</button>':''}</div></div>`};
+  <div class="card"><h2>Respaldo</h2><p class="mut" style="margin-top:0">Los datos se guardan en este navegador. Descarga un respaldo cada semana y guárdalo en tu correo o Drive.</p><div class="row"><button data-a="backup">Descargar respaldo</button><label class="btn" style="display:inline-block;border:1px solid #33403a;border-radius:6px;padding:8px 14px;font-weight:500;cursor:pointer;background:var(--hov)">Restaurar respaldo<input type="file" id="rest" accept=".json" hidden></label>${DEMO?'<button data-a="limpiar">Empezar sin datos de ejemplo</button>':''}</div></div>
+  ${espCard()}`};
+function espCard(){const e=espacio(),c=e.p>=95?'r':e.p>=80?'w':'',old=m=>DB.asistencias.filter(x=>x.fecha<addD(today(),-m*30)).length;
+  return `<div class="card" id="esp"><h2>Espacio de guardado</h2><p class="mut" style="margin-top:0">Este navegador guarda hasta unos 5 MB. Lo que más ocupa son las entradas de recepción.</p>
+  <div class="meter ${c}"><i style="width:${Math.max(e.p,1)}%"></i></div><p style="margin:0 0 10px"><b>Usado: ${e.p}%</b> <span class="mut">(${kb(e.n)} de 5 MB · ${DB.socios.length} socios · ${DB.asistencias.length} entradas registradas)</span></p>${e.p>=80?avisoEsp(1):''}
+  <h3 style="font-size:15px;margin:14px 0 4px">Archivar entradas antiguas</h3><p class="mut" style="margin-top:0">Descarga las entradas viejas en un archivo y las quita del navegador. Socios, pagos, ventas y gastos no se tocan.</p>
+  <div class="row"><select id="arcm"><option value="6">Más de 6 meses (${old(6)} entradas)</option><option value="12" selected>Más de 12 meses (${old(12)} entradas)</option><option value="3">Más de 3 meses (${old(3)} entradas)</option></select><button data-a="archivar">Descargar y archivar</button></div></div>`}
 V.ajustes.after=()=>{const f=$('#aj');f.onsubmit=e=>{e.preventDefault();const E=f.elements,o={...(DB.ajustes.find(x=>x.id==='general')||{id:'general'})};
     for(const k of ['nombre','telefono','direccion','nit','msg'])o[k]=E[k].value.trim();o.metodos=E.metodos.value.split(',').map(x=>x.trim()).filter(Boolean);if(!o.metodos.length)o.metodos=DEF.metodos;o.aviso=Math.max(1,Math.round(num(E.aviso.value))||7);
     save('ajustes',o);toast('Ajustes guardados');render()};
-  $('#rest').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());if(d.app!=='gym')throw new Error('El archivo no es un respaldo de este sistema');if(!confirm('¿Reemplazar los datos actuales por los del respaldo?'))return;
+  $('#rest').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());if(d.app!=='gym')throw new Error('El archivo no es un respaldo de este sistema');if(d.tipo==='asistencias')throw new Error('Ese archivo es de entradas archivadas, no un respaldo completo');if(!confirm('¿Reemplazar los datos actuales por los del respaldo?'))return;
     for(const c of COLS){DB[c]=Array.isArray(d[c])?d[c]:[];persist(c)}localStorage.setItem(LSK+'demo','0');toast('Respaldo restaurado');location.reload()}catch(err){toast(err.message)}}};
 
 // ================= Diálogo genérico =================
@@ -564,6 +575,10 @@ document.addEventListener('click',e=>{const go=e.target.closest('tr[data-go]');i
   if(a==='gasto-del'){if(confirm('¿Quitar este gasto?')){del('gastos',id);render()}}
   if(a==='cierre')cierre();
   if(a==='csv')csv();
+  if(a==='archivar'){const m=+($('#arcm')?.value||12),lim=addD(today(),-m*30),X=DB.asistencias.filter(x=>x.fecha<lim);if(!X.length){toast('No hay entradas tan antiguas para archivar');return}
+    if(!confirm(`Se descargarán ${X.length} entradas anteriores al ${fDs(lim)} y se quitarán de este navegador. Los reportes de esos meses ya no mostrarán las entradas. ¿Continuar?`))return;
+    download('entradas-archivadas-hasta-'+lim+'.json',JSON.stringify({app:'gym',tipo:'asistencias',hasta:lim,fecha:new Date().toISOString(),asistencias:X}),'application/json');
+    DB.asistencias=DB.asistencias.filter(x=>x.fecha>=lim);persist('asistencias');toast(X.length+' entradas archivadas');render();return}
   if(a==='backup'){const d={app:'gym',v:1,fecha:new Date().toISOString()};for(const c of COLS)d[c]=DB[c];download('respaldo-gym-'+today()+'.json',JSON.stringify(d),'application/json')}
   if(a==='limpiar'){if(!confirm('Se borrarán todos los datos de ejemplo para empezar con tu gimnasio. ¿Continuar?'))return;for(const c of COLS){DB[c]=[];persist(c)}seedBase();localStorage.setItem(LSK+'demo','0');location.hash='#inicio';location.reload()}
 });
